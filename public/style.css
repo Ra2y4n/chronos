@@ -112,3 +112,10 @@ dialog .list{max-height:50vh;overflow:auto;scrollbar-color:#75735e #191b18}
 .list a:focus-visible{outline-offset:-3px}.list p{font-size:14px;margin-top:4px}
 dialog>.button{margin-top:14px}
 @media(max-width:550px){.list a{grid-template-columns:1fr;gap:5px}.list h3{font-size:19px}}
+
+.quiz-question{min-inline-size:0;border:0;border-bottom:1px solid var(--line);padding:20px 0 26px;margin:0}
+.quiz-question legend{font:1.4rem/1.4 Georgia,serif;padding:0}
+.quiz-question label{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:8px;padding:12px;background:#151713;cursor:pointer;font-size:15px}
+.quiz-question label:has(:checked){border-color:var(--gold);background:#302b20}
+.quiz-question input{width:18px;height:18px;flex-shrink:0;margin:0}
+.quiz-question label:hover{border-color:#938971}
