@@ -87,7 +87,12 @@ export function createApp({database=':memory:'}={}){
    let file=resolve(root,'.'+decodeURIComponent(path));
    if(file!==root&&!file.startsWith(root+'\\')&&!file.startsWith(root+'/'))return fail(403,'Forbidden');
    try{if(!(await stat(file)).isFile())file=resolve(root,'index.html');}catch{if(extname(path))return fail(404,'File not found');file=resolve(root,'index.html');}
-   const data=await readFile(file);res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(method==='HEAD'?undefined:data);
+   const data=await readFile(file);
+ const etag='"'+hash(data)+'"';
+ res.setHeader('Cache-Control','public, max-age=0, must-revalidate');
+ res.setHeader('ETag',etag);
+ if(req.headers['if-none-match']===etag){res.writeHead(304);res.end();return}
+ res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(method==='HEAD'?undefined:data);
   }catch(e){console.error(e.message);fail(e.status||500,e.status?e.message:'Unexpected server error');}
  });
  server.on('close',()=>{clearInterval(cleanup);db.close()});return server;
