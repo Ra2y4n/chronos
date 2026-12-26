@@ -33,3 +33,11 @@ time,.mono{font-variant-numeric:tabular-nums;font-size:13px}
 .navlinks a:hover,footer a:hover{color:var(--gold)}
 @media(max-width:950px) and (min-width:771px){.nav{padding-inline:2vw}.navlinks{gap:10px}.brand{font-size:19px;letter-spacing:2px}.nav-actions .button{padding:10px}}
 @media(max-width:770px){.navlinks a.active:after{bottom:2px}.navlinks.open{box-shadow:0 24px 36px #0006}}
+
+.hero{min-height:clamp(480px,72vh,720px)}
+.hero-image{left:25%}
+.hero-image img{object-position:60% 45%;filter:sepia(.28) brightness(.82)}
+.hero h1{font-size:clamp(3rem,9vw,8rem);letter-spacing:-.04em;line-height:1.04}
+.hero h2{font-style:italic;font-size:clamp(1.6rem,2.7vw,3rem)}
+.hero p{font-size:clamp(15px,1.2vw,18px);color:#ddd6c8;max-width:44ch}
+@media(max-width:770px){.hero-image{left:0}.hero h1{font-size:15vw}.hero{min-height:540px;align-items:end}.hero:after{background:linear-gradient(0deg,#10110f 0%,#10110fdf 49%,#10110f33 100%)}}
