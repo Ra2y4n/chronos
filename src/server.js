@@ -23,6 +23,12 @@ export function createApp({database=':memory:'}={}){
  'CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires)'
  ].join(';'));
  const limits=new Map();
+ const cleanup=setInterval(()=>{
+ const now=Date.now();
+ db.prepare('DELETE FROM sessions WHERE expires<=?').run(now);
+ for(const [key,value] of limits)if(now-value.since>60000)limits.delete(key);
+ },60000);
+ cleanup.unref();
  const server=createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost'); const path=url.pathname; const method=req.method;
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('X-Frame-Options','DENY');res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://upload.wikimedia.org https://commons.wikimedia.org data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'");
@@ -83,6 +89,6 @@ export function createApp({database=':memory:'}={}){
    const data=await readFile(file);res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(method==='HEAD'?undefined:data);
   }catch(e){console.error(e.message);fail(e.status||500,e.status?e.message:'Unexpected server error');}
  });
- server.on('close',()=>db.close());return server;
+ server.on('close',()=>{clearInterval(cleanup);db.close()});return server;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){const port=Number(process.env.PORT||3000);createApp({database:process.env.DATABASE_PATH||'data/chronos.sqlite'}).listen(port,'0.0.0.0',()=>console.log('Chronos listening on http://localhost:'+port));}
