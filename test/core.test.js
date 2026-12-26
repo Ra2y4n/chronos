@@ -64,3 +64,16 @@ test('quiz records have unambiguous answers',()=>{
   assert.ok(q.explanation.trim().length>10);
  }
 });
+
+async function endpoint(t){
+ const app=createApp();
+ await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
+ t.after(()=>new Promise(resolve=>app.close(resolve)));
+ return 'http://127.0.0.1:'+app.address().port;
+}
+test('chronological filters reject invalid years',async t=>{
+ const base=await endpoint(t);
+ for(const q of ['from=0','from=1939&to=1914','to=x','from=1.5'])assert.equal((await fetch(base+'/api/events?'+q)).status,400);
+ const rows=await (await fetch(base+'/api/events?from=-500&to=-1')).json();
+ assert.ok(rows.length&&rows.every(x=>x.year<0&&x.year>=-500));
+});
