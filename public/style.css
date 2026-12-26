@@ -96,3 +96,10 @@ html{scroll-padding-top:90px}main:focus{outline:none}
 .event-pin{width:14px;height:14px;border:2px solid #292c25}
 .event-pin:is(:focus-visible,:hover){z-index:4;background:#fff2c8;box-shadow:0 0 0 6px #deb97540}
 .event-pin:is(:focus-visible,:hover):before{content:attr(aria-label);position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:13px;background:#080906;color:white;padding:8px 12px;width:max-content;max-width:185px;border-radius:6px}
+
+.detail{gap:clamp(18px,3vw,50px);align-items:start}
+.detail .quote{font-size:clamp(21px,2.15vw,32px);padding:clamp(18px,3vw,44px);line-height:1.55;background:#1a1c18}
+.detail .art{height:clamp(210px,30vw,400px);border-radius:10px}
+.detail .panel p{max-width:62ch}
+.panel dl{row-gap:16px;line-height:1.5}
+@media(min-width:1000px){.detail aside{position:sticky;top:98px}}
