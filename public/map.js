@@ -19,9 +19,14 @@ export function mountMap(canvas,records,{onSelect=()=>{},mini=false}={}){
  const clampOffset=(value,size)=>Math.sign(value)*Math.min(Math.abs(value),size*(scale-1)/2);
  dx=clampOffset(dx,w);dy=clampOffset(dy,h);
  const project=(lon,lat)=>[(lon+180)/360*w*scale+dx+(w-w*scale)/2,(83-lat)/145*h*scale+dy+(h-h*scale)/2];
- ctx.fillStyle='#131b1d';ctx.fillRect(0,0,w,h);ctx.lineWidth=.6;ctx.strokeStyle='#32403e';for(let lon=-180;lon<=180;lon+=30){let [x]=project(lon,0);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let lat=-60;lat<=80;lat+=20){let [,y]=project(0,lat);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ const sea=ctx.createLinearGradient(0,0,0,h);
+ sea.addColorStop(0,'#182a2c');sea.addColorStop(1,'#101d20');
+ ctx.fillStyle=sea;ctx.fillRect(0,0,w,h);ctx.lineWidth=.6;ctx.strokeStyle='#32403e';for(let lon=-180;lon<=180;lon+=30){let [x]=project(lon,0);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let lat=-60;lat<=80;lat+=20){let [,y]=project(0,lat);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
  ctx.fillStyle='#4d5141';ctx.strokeStyle='#737966';ctx.lineWidth=1.25;for(const polygon of land){ctx.beginPath();polygon.forEach(([a,b],i)=>{const [x,y]=project(a,b);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();ctx.stroke()}
- ctx.font='10px sans-serif';ctx.fillStyle='#a2aa96';ctx.textAlign='center';for(const [name,lon,lat] of [['NORTH AMERICA',-105,46],['SOUTH AMERICA',-60,-18],['EUROPE',15,56],['AFRICA',18,6],['ASIA',88,49],['AUSTRALIA',134,-24],['ATLANTIC',-38,28],['PACIFIC',-140,-8],['INDIAN OCEAN',75,-26]]){const [x,y]=project(lon,lat);ctx.fillText(name,x,y)}
+ ctx.font='500 '+(w<650?9:11)+'px system-ui';ctx.fillStyle='#a2aa96';ctx.textAlign='center';for(const [name,lon,lat] of [['NORTH AMERICA',-105,46],['SOUTH AMERICA',-60,-18],['EUROPE',15,56],['AFRICA',18,6],['ASIA',88,49],['AUSTRALIA',134,-24],['ATLANTIC',-38,28],['PACIFIC',-140,-8],['INDIAN OCEAN',75,-26]]){if(w<550&&scale<1.6)continue;
+ const [x,y]=project(lon,lat);
+ ctx.fillStyle=['ATLANTIC','PACIFIC','INDIAN OCEAN'].includes(name)?'#799595':'#d0d1b4';
+ ctx.fillText(name,x,y)}
  points=[];
  for(const record of records){
   const [x,y]=project(record.lon,record.lat);
