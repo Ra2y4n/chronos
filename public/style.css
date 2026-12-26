@@ -48,3 +48,11 @@ time,.mono{font-variant-numeric:tabular-nums;font-size:13px}
 .hero .button:not(.primary){background:#131510ba;border-color:#ffffff55}
 :focus-visible{outline:2px solid #f8d89e;outline-offset:3px}
 html{scroll-padding-top:90px}main:focus{outline:none}
+
+.grid{gap:clamp(14px,1.6vw,24px)}
+.card{border-radius:10px;background:linear-gradient(145deg,#21231f,#171915)}
+.card-body{display:flex;flex-direction:column;align-items:stretch;padding:clamp(18px,1.7vw,28px);gap:14px}
+.card .topline{flex-wrap:wrap;row-gap:6px}
+.card h3{font-size:clamp(1.45rem,2vw,2rem);letter-spacing:-.02em;text-wrap:balance}
+.card p{font-size:15px}.card .arrow{margin-top:auto;padding-top:12px;font-weight:600}
+.card:focus-visible{outline-offset:0}.card:hover{box-shadow:0 12px 30px #0003}
