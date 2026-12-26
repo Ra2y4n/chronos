@@ -2,7 +2,9 @@
 
 > The past is never truly past.
 
-An interactive historical exploration platform. This is the first locally runnable release, not a completed production deployment.
+**[Open Chronos](https://chronos-qx3l.onrender.com)** · [World atlas](https://chronos-qx3l.onrender.com/atlas) · [Timeline](https://chronos-qx3l.onrender.com/timeline)
+
+Explore world history through maps, timelines and a searchable archive.
 
 ## Run locally
 
@@ -36,6 +38,7 @@ The requested React/TypeScript/Vite/Express/MongoDB stack could not be installed
 
 ## API
 
+```text
 GET /api/health
 GET /api/catalog
 GET /api/events?from=-3500&to=2025&region=South%20Asia&category=Politics
@@ -55,10 +58,11 @@ POST /api/bookmarks {id} (authenticated toggle)
 POST /api/collections {name}
 PATCH /api/collections/:id {name, entityId, remove}
 DELETE /api/collections/:id
+```
 
 ## Deployment
 
-Public repository: https://github.com/Ra2y4n/chronos (created, source upload pending). A Render blueprint is included. Local repository initialization was denied, GitHub CLI DNS/authentication was unavailable, and Chrome file upload permission was disabled. Public deployment is not yet available. A production SQLite deployment requires a persistent volume; free ephemeral storage is unsuitable for durable user archives. MongoDB Atlas migration remains planned.
+Render hosts the public demo on a free Node instance. The first visit after inactivity may take a moment. SQLite data can reset when the instance restarts or redeploys. Use a persistent volume or a managed database before relying on saved collections.
 
 ## Historical and visual methodology
 
@@ -77,6 +81,6 @@ Photos are visually graded with CSS. Images depend on Wikimedia connectivity. Th
 - Expand and individually verify historical data.
 - Replace schematic maps with licensed geodata and sourced historical territorial snapshots.
 - Add sophisticated graph visualization, reading history, and further educational activities.
-- Upload to the created GitHub repository; configure public hosting and make meaningful commits as work progresses.
+- Add persistent storage for accounts and collections.
 - Complete production security, pagination, accessibility and integration review.
 
