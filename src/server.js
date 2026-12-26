@@ -25,7 +25,11 @@ export function createApp({database=':memory:'}={}){
   const fail=(status,error)=>send(status,{error});
   const cookie=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('chronos='))?.slice(8);
   const user=cookie?db.prepare('SELECT users.id,email,name FROM sessions JOIN users ON users.id=sessions.user_id WHERE token=? AND expires>?').get(hash(cookie),Date.now()):null;
-  const body=async()=>{let raw='';for await(const c of req){raw+=c;if(raw.length>32000)throw Object.assign(new Error('Request too large'),{status:413});}try{return JSON.parse(raw||'{}')}catch{throw Object.assign(new Error('Invalid JSON'),{status:400})}};
+  const body=async()=>{let raw='';for await(const c of req){raw+=c;if(raw.length>32000)throw Object.assign(new Error('Request too large'),{status:413});}try{
+ const parsed=JSON.parse(raw||'{}');
+ if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error();
+ return parsed;
+ }catch{throw Object.assign(new Error('Invalid JSON'),{status:400})}};
   const session=id=>{const token=randomBytes(32).toString('hex');db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(hash(token),id,Date.now()+7*86400000);res.setHeader('Set-Cookie','chronos='+token+'; Path=/; HttpOnly; SameSite=Strict; Max-Age=604800'+(process.env.NODE_ENV==='production'?'; Secure':''));};
   try{
    if(path.startsWith('/api/')){
