@@ -62,3 +62,11 @@ html{scroll-padding-top:90px}main:focus{outline:none}
 .era h3{font-size:1.38rem}.era time{font-size:12px}
 .era .arrow{margin-top:auto}.era:hover,.era:focus-visible{background:#27261f}
 @media(max-width:380px){.era-grid{grid-template-columns:1fr}.era{min-height:110px}}
+
+.controls{padding:18px;background:#191b18;border:1px solid var(--line);border-radius:10px;align-items:end;gap:16px}
+.controls label{font-size:13px;gap:8px;color:#d0cbbf}
+.controls :is(select,input,button){min-height:44px;background-color:#10120f;border-color:#464940}
+.controls input[type=range]{background:transparent}
+.controls input[type=search]{width:100%}
+@media(max-width:650px){.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:12px}.controls input[type=search],.controls>.button{grid-column:1/-1}.controls label,.controls :is(select,input[type=number],input[type=range]){width:100%;min-width:0}.controls select{font-size:14px;padding-inline:6px}}
+@media(max-width:360px){.controls{grid-template-columns:1fr}}
