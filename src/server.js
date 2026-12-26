@@ -17,6 +17,11 @@ export function createApp({database=':memory:'}={}){
  if(database!==':memory:') mkdirSync(dirname(resolve(database)),{recursive:true});
  const db=new DatabaseSync(database);
  db.exec('PRAGMA foreign_keys=ON; CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,email TEXT UNIQUE NOT NULL, name TEXT NOT NULL, password TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user_id INTEGER REFERENCES users(id),expires INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS bookmarks(user_id INTEGER REFERENCES users(id),entity_id TEXT NOT NULL,PRIMARY KEY(user_id,entity_id)); CREATE TABLE IF NOT EXISTS collections(id INTEGER PRIMARY KEY,user_id INTEGER REFERENCES users(id),name TEXT NOT NULL); CREATE TABLE IF NOT EXISTS collection_items(collection_id INTEGER REFERENCES collections(id) ON DELETE CASCADE,entity_id TEXT NOT NULL,PRIMARY KEY(collection_id,entity_id)); CREATE TABLE IF NOT EXISTS attempts(id INTEGER PRIMARY KEY,user_id INTEGER REFERENCES users(id),score INTEGER NOT NULL,total INTEGER NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP);');
+ db.exec([
+ 'CREATE INDEX IF NOT EXISTS collection_owner ON collections(user_id)',
+ 'CREATE INDEX IF NOT EXISTS latest_attempt ON attempts(user_id,id DESC)',
+ 'CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires)'
+ ].join(';'));
  const limits=new Map();
  const server=createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost'); const path=url.pathname; const method=req.method;
