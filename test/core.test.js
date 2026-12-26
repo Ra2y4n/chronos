@@ -77,3 +77,11 @@ test('chronological filters reject invalid years',async t=>{
  const rows=await (await fetch(base+'/api/events?from=-500&to=-1')).json();
  assert.ok(rows.length&&rows.every(x=>x.year<0&&x.year>=-500));
 });
+
+test('search page boundaries',async t=>{
+ const base=await endpoint(t);
+ const page=await fetch(base+'/api/search?offset=2&limit=3');
+ assert.equal(Number(page.headers.get('x-total-count')),all.length);
+ assert.deepEqual((await page.json()).map(x=>x.id),search().slice(2,5).map(x=>x.id));
+ assert.equal((await fetch(base+'/api/search?limit=-1')).status,400);
+});
