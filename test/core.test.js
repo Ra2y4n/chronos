@@ -29,3 +29,19 @@ test('API, authentication, bookmarks, collections, quiz and deep links',async t=
  assert.equal((await fetch(base+'/atlas')).status,200);
  assert.match(await (await fetch(base+'/atlas')).text(),/Chronos/);
 });
+
+test('private endpoints require a session and quiz answers are validated',async t=>{
+ const app=createApp();
+ await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
+ t.after(()=>new Promise(resolve=>app.close(resolve)));
+ const base='http://127.0.0.1:'+app.address().port+'/api/';
+ for(const path of ['dashboard','bookmarks','collections']) {
+  const response=await fetch(base+path,{method:path==='dashboard'?'GET':'POST'});
+  assert.equal(response.status,401,path);
+ }
+ const questions=await (await fetch(base+'quiz')).json();
+ assert.equal(questions.length,quiz.length);
+ assert.ok(questions.every(q=>!('answer' in q)&&!('explanation' in q)));
+ const response=await fetch(base+'quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:[]})});
+ assert.equal(response.status,400);
+});
