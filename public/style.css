@@ -128,3 +128,7 @@ dialog>.button{margin-top:14px}
  .card,.list a,.panel{break-inside:avoid;margin-bottom:12px}
  .section{padding:16px 0}.pagehead h1{font-size:32pt}
 }
+
+.atlas-layout:fullscreen{background:var(--bg);border:0;border-radius:0}
+.atlas-layout:fullscreen canvas,.atlas-layout:fullscreen .side-panel{height:100dvh;max-height:none}
+@media(max-width:770px){.atlas-layout:fullscreen{grid-template-rows:60dvh 40dvh}.atlas-layout:fullscreen canvas{height:60dvh}.atlas-layout:fullscreen .side-panel{height:40dvh}}
