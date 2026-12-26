@@ -20,3 +20,9 @@
  .controls label,.controls input[type=search]{min-width:0;max-width:100%}
  .controls input[type=search]{flex-basis:100%}
 }
+
+:root{--paper:#f1eadb;--muted:#b6b7aa;--gold:#dbb87e;--line:#3b3d35;font-family:system-ui,sans-serif}
+.pagehead h1,.section-head h2{letter-spacing:-.035em;text-wrap:balance}
+.pagehead p,.card p{line-height:1.65;text-wrap:pretty}
+.eyebrow,.tag{font-size:11px;letter-spacing:.13em}
+time,.mono{font-variant-numeric:tabular-nums;font-size:13px}
