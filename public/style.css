@@ -8,3 +8,15 @@
 .map-wrap:fullscreen canvas{height:100vh}
 .timeline-track{height:150px}
 @media(max-width:770px){.hero-image canvas{opacity:.3}.hero-credit{display:none}.hero{min-height:500px}}
+
+/* Keep navigation and form controls usable on compact displays. */
+@media(max-width:770px){
+ .navlinks.open{max-height:70vh;overflow:auto;gap:8px 18px}
+ .navlinks a,.mobile-menu,.search-trigger,.map-tools button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+ .navlinks a{font-size:14px}
+ .panel,.card-body,.detail>*{min-width:0;overflow-wrap:anywhere}
+ .panel dl{grid-template-columns:minmax(0, 1fr) minmax(0, 1.3fr)}
+ .controls input,.controls select,.auth input{font-size:16px;max-width:100%}
+ .controls label,.controls input[type=search]{min-width:0;max-width:100%}
+ .controls input[type=search]{flex-basis:100%}
+}
