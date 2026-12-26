@@ -1,0 +1,136 @@
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+export const eras = [
+ ['Early Civilization',-3500,-2000],['Bronze Age',-2000,-1200],['Iron Age',-1200,-500],['Classical Antiquity',-500,500],['Early Middle Ages',500,1000],['Medieval World',1000,1450],['Early Modern Era',1450,1750],['Age of Revolutions',1750,1850],['Industrial & Imperial Age',1850,1914],['Contemporary History',1914,2025]
+].map(([name,start,end])=>({id:slug(name),name,start,end}));
+export const categories=['Politics','Military history','Science','Technology','Culture','Religion','Economics','Exploration','Revolutions','Diplomacy','Social movements'];
+export const regions=['Africa','Europe','South Asia','East Asia','Middle East','Americas','Southeast Asia','Oceania'];
+const raw=[
+['Sumerian writing',-3200,'Middle East','Technology',31.3,45.6,'Early cuneiform tablets in southern Mesopotamia record administration and economic transactions.'],
+['Unification of Egypt',-3100,'Africa','Politics',29.9,31.2,'Upper and Lower Egypt were united around the beginning of the dynastic period; the exact chronology is debated.'],
+['Great Pyramid of Giza',-2560,'Africa','Culture',29.98,31.13,'The pyramid built for Khufu reflects the organization and engineering of the Old Kingdom.'],
+['Indus urban civilization',-2600,'South Asia','Culture',27.3,68.1,'Mature Harappan cities developed planned streets, drainage and long-distance exchange.'],
+['Code of Hammurabi',-1750,'Middle East','Politics',32.5,44.4,'A Babylonian royal law collection records legal principles and social distinctions.'],
+['Shang dynasty',-1600,'East Asia','Politics',35.9,114.3,'Early Chinese states developed bronze ritual vessels and oracle-bone writing.'],
+['Bronze Age collapse',-1200,'Middle East','Economics',35,34,'Palace networks across the eastern Mediterranean experienced disruption; causes remain debated.'],
+['Traditional founding of Rome',-753,'Europe','Culture',41.9,12.5,'Roman tradition dated the founding of the city to this year; archaeological history is more complex.'],
+['Achaemenid Empire rises',-550,'Middle East','Politics',29.9,52.9,'Cyrus established a large Persian empire that connected diverse regions under imperial administration.'],
+['Athenian democracy',-508,'Europe','Politics',37.98,23.72,'Reforms associated with Cleisthenes reshaped political participation among male citizens.'],
+['Life of the Buddha, approximate era',-480,'South Asia','Religion',26.7,83.3,'Buddhist traditions arose in the eastern Gangetic plain; the historical dates of Gautama are disputed.'],
+['Alexander reaches the Indus',-326,'South Asia','Military history',32.6,73.7,'Macedonian expansion reached northwestern South Asia before the army returned west.'],
+['Maurya Empire founded',-322,'South Asia','Politics',25.6,85.1,'Chandragupta Maurya established a dynasty centered on the Gangetic plain.'],
+['Ashokan edicts',-250,'South Asia','Religion',25.5,84.8,'Inscriptions associated with Ashoka communicated ethical and administrative policies across his realm.'],
+['Qin unification',-221,'East Asia','Politics',34.3,108.9,'Qin Shi Huang unified rival states and standardized crucial administrative practices.'],
+['Han dynasty begins',-202,'East Asia','Politics',34.3,108.9,'The Han state developed durable institutions and expanded networks of exchange.'],
+['Roman Empire begins',-27,'Europe','Politics',41.9,12.5,'Augustus consolidated power while preserving many republican forms.'],
+['Paper development in Han China',105,'East Asia','Technology',34.6,112.5,'Traditional accounts associate Cai Lun with improvements to paper production.'],
+['Gupta Empire emerges',320,'South Asia','Politics',25.6,85.1,'The Gupta dynasty supported political consolidation and developments in literature and science.'],
+['Constantinople dedicated',330,'Europe','Politics',41,28.98,'Constantine inaugurated a new imperial capital at Byzantium.'],
+['Western Roman Empire ends',476,'Europe','Politics',44.4,12.2,'The deposition of Romulus Augustulus is conventionally used to mark the end of western imperial rule.'],
+['Hijra',622,'Middle East','Religion',24.47,39.61,'Muhammad and his followers migrated to Medina; the event marks the beginning of the Islamic calendar.'],
+['Tang dynasty begins',618,'East Asia','Politics',34.3,108.9,'Tang China became a major center of administration, trade and cultural exchange.'],
+['Abbasid Caliphate begins',750,'Middle East','Politics',33.3,44.4,'The Abbasid revolution replaced Umayyad rule in much of the Islamic world.'],
+['Baghdad founded',762,'Middle East','Culture',33.3,44.4,'The new Abbasid capital grew into an important intellectual and commercial center.'],
+['Great Zimbabwe develops',1100,'Africa','Economics',-20.27,30.93,'A major stone-built settlement participated in regional and Indian Ocean trade; dates are approximate.'],
+['Delhi Sultanate established',1206,'South Asia','Politics',28.61,77.2,'A succession of dynasties governed northern India from Delhi.'],
+['Mongol Empire proclaimed',1206,'East Asia','Politics',47.5,103.8,'Temujin was proclaimed Chinggis Khan and united Mongol groups.'],
+['Magna Carta',1215,'Europe','Politics',51.44,-0.57,'A charter negotiated with King John established limits on royal authority in particular circumstances.'],
+['Mansa Musa pilgrimage',1324,'Africa','Religion',21.4,39.8,'The Mali ruler traveled to Mecca, reinforcing the empire’s international connections.'],
+['Black Death in Europe',1347,'Europe','Economics',37.5,15.1,'Plague profoundly disrupted population, labor, institutions and religious life.'],
+['Gutenberg printing in Europe',1450,'Europe','Technology',49.99,8.27,'Movable-metal-type printing supported wider and faster circulation of books in Europe.'],
+['Fall of Constantinople',1453,'Europe','Military history',41,28.98,'Ottoman conquest ended Byzantine imperial government and reshaped regional politics.'],
+['Columbus reaches Caribbean',1492,'Americas','Exploration',24,-74.5,'The voyage initiated sustained transatlantic contact, colonization and profound disruption for Indigenous societies.'],
+['Mughal Empire established',1526,'South Asia','Politics',29.39,76.97,'Babur founded a dynasty whose successors governed much of the Indian subcontinent.'],
+['Spanish conquest of Tenochtitlan',1521,'Americas','Military history',19.43,-99.13,'Spanish forces and Indigenous allies ended Mexica imperial power after a destructive siege.'],
+['Tokugawa shogunate',1603,'East Asia','Politics',35.68,139.69,'Tokugawa Ieyasu established a shogunate that governed Japan for more than two centuries.'],
+['Taj Mahal construction begins',1632,'South Asia','Culture',27.17,78.04,'Shah Jahan commissioned the mausoleum in memory of Mumtaz Mahal.'],
+['Peace of Westphalia',1648,'Europe','Diplomacy',51.96,7.62,'Treaties ended the Thirty Years’ War and reconfigured political and religious arrangements in Europe.'],
+['Newton publishes Principia',1687,'Europe','Science',51.5,-0.12,'The work articulated mathematical laws of motion and universal gravitation.'],
+['Battle of Plassey',1757,'South Asia','Military history',23.8,88.25,'The East India Company gained decisive political influence in Bengal.'],
+['American Declaration of Independence',1776,'Americas','Revolutions',39.95,-75.16,'The thirteen colonies declared independence from Britain.'],
+['French Revolution begins',1789,'Europe','Revolutions',48.86,2.35,'A crisis of monarchy and fiscal legitimacy developed into a transformation of political institutions.'],
+['Haitian independence',1804,'Americas','Revolutions',19.45,-72.69,'The revolution against slavery and colonial rule culminated in an independent Haiti.'],
+['Indian uprising of 1857',1857,'South Asia','Revolutions',28.98,77.7,'A widespread uprising challenged East India Company rule and led to direct Crown government.'],
+['Meiji Restoration',1868,'East Asia','Politics',35.68,139.69,'Imperial government was restored and Japan underwent far-reaching institutional reforms.'],
+['Suez Canal opens',1869,'Africa','Technology',30.6,32.3,'The canal linked the Mediterranean and Red Sea, transforming shipping routes.'],
+['First World War begins',1914,'Europe','Military history',48.2,16.37,'A regional crisis escalated into a global war involving rival alliances and imperial powers.'],
+['Russian Revolution',1917,'Europe','Revolutions',59.93,30.31,'Revolution ended imperial rule and the Bolsheviks subsequently seized political power.'],
+['Second World War begins in Europe',1939,'Europe','Military history',52.23,21.01,'Germany invaded Poland; the conflict expanded into a global war.'],
+['United Nations founded',1945,'Americas','Diplomacy',37.77,-122.42,'The UN Charter established an international organization to promote peace and cooperation.'],
+['Indian independence and partition',1947,'South Asia','Politics',28.61,77.2,'British rule ended and India and Pakistan became independent amid displacement and communal violence.'],
+['People’s Republic of China founded',1949,'East Asia','Politics',39.9,116.4,'The Chinese Communist Party proclaimed a new state following civil war.'],
+['Bandung Conference',1955,'Southeast Asia','Diplomacy',-6.92,107.62,'Asian and African states discussed cooperation, sovereignty and opposition to colonialism.'],
+['Sputnik launch',1957,'Europe','Science',55.75,37.62,'The first artificial satellite opened a new era of space exploration. Marker indicates Soviet capital.'],
+['Ghana independence',1957,'Africa','Politics',5.6,-0.2,'The Gold Coast became independent Ghana, an important milestone in African decolonization.'],
+['Apollo 11 lunar landing',1969,'Americas','Science',28.57,-80.65,'Humans first landed on the Moon. The marker indicates the launch site region.'],
+['Bangladesh independence',1971,'South Asia','Politics',23.81,90.41,'Bangladesh emerged as an independent state after a war of liberation.'],
+['Berlin Wall opens',1989,'Europe','Politics',52.52,13.4,'Mass mobilization and political change led to the opening of the border between East and West Berlin.'],
+['Apartheid ends through democratic elections',1994,'Africa','Social movements',-25.75,28.2,'South Africa held its first national election under universal adult suffrage.'],
+['World Wide Web public release',1991,'Europe','Technology',46.23,6.05,'The web became publicly available, expanding access to linked information.']
+];
+export const events=raw.map(([name,year,region,category,lat,lon,summary])=>({id:slug(name),name,year,region,category,lat,lon,summary,type:'event',source:'https://www.britannica.com/search?query='+encodeURIComponent(name)})).sort((a,b)=>a.year-b.year);
+const civs=[
+['Ancient Egypt',-3100,-30,'Africa','Dynastic monarchy',29.98,31.13,'Nile agriculture, monumental architecture and a long scribal tradition shaped a durable civilization.','egypt'],
+['Mesopotamia',-3500,-539,'Middle East','City-states and kingdoms',31.3,45.6,'The Tigris and Euphrates supported cities, writing and complex institutions.',''],
+['Indus Valley Civilization',-2600,-1900,'South Asia','Urban networks',27.3,68.1,'Harappan urbanism featured standardized weights, drainage and trade; its script is undeciphered.',''],
+['Ancient Greece',-800,-146,'Europe','Diverse city-states',37.98,23.72,'Greek communities fostered philosophy, political experiments, literature and Mediterranean exchange.',''],
+['Achaemenid Persia',-550,-330,'Middle East','Imperial monarchy',29.9,52.9,'A vast empire connected diverse peoples through provincial administration.',''],
+['Maurya Empire',-322,-185,'South Asia','Imperial monarchy',25.6,85.1,'The dynasty linked much of South Asia through centralized institutions and networks of roads.',''],
+['Roman Empire',-27,476,'Europe','Imperial monarchy',41.9,12.5,'Roman law, infrastructure and administration reshaped the Mediterranean. The eastern empire continued after 476.','rome'],
+['Han Dynasty',-202,220,'East Asia','Imperial bureaucracy',34.3,108.9,'Han China expanded institutions, Confucian learning and long-distance exchange.',''],
+['Gupta Empire',320,550,'South Asia','Dynastic monarchy',25.6,85.1,'Gupta-era South Asia saw important literary, artistic and mathematical developments.',''],
+['Byzantine Empire',330,1453,'Europe','Imperial monarchy',41,28.98,'The eastern Roman state preserved and transformed Roman institutions and Christian culture.',''],
+['Tang Dynasty',618,907,'East Asia','Imperial bureaucracy',34.3,108.9,'Tang China became a major cosmopolitan center.',''],
+['Abbasid Caliphate',750,1258,'Middle East','Caliphate',33.3,44.4,'Baghdad became a major center for scholarship, literature and trade.',''],
+['Mali Empire',1235,1600,'Africa','Imperial monarchy',12.6,-8,'The empire connected West African gold production and trans-Saharan trade. Its final chronology is approximate.',''],
+['Mongol Empire',1206,1368,'East Asia','Imperial confederation',47.5,103.8,'Mongol expansion connected Eurasian trade networks; successor states fragmented imperial unity.',''],
+['Delhi Sultanate',1206,1526,'South Asia','Sultanate',28.61,77.2,'Successive dynasties ruled northern India from Delhi.',''],
+['Ottoman Empire',1299,1922,'Middle East','Sultanate',41,28.98,'The Ottoman state linked southeastern Europe, western Asia and North Africa for centuries.',''],
+['Mughal Empire',1526,1857,'South Asia','Imperial monarchy',28.61,77.2,'Mughal rule shaped architecture, administration, court culture and political life across the subcontinent.',''],
+['Inca Empire',1438,1533,'Americas','Imperial monarchy',-13.52,-71.97,'The Andean empire maintained road systems and labor networks across difficult terrain.',''],
+['Tokugawa Japan',1603,1868,'East Asia','Shogunate',35.68,139.69,'The shogunate organized a long period of domestic stability and regulated external exchange.',''],
+['British Empire',1600,1997,'Europe','Colonial empire',51.5,-0.12,'A global network of colonies and dependencies expanded through trade and conquest; dates are interpretive.',''],
+['Khmer Empire',802,1431,'Southeast Asia','Dynastic monarchy',13.41,103.86,'Angkor was the center of a sophisticated urban and hydraulic landscape.',''],
+['Aztec Empire',1428,1521,'Americas','Tributary alliance',19.43,-99.13,'The Triple Alliance governed tributary communities from the Basin of Mexico.','']
+];
+export const civilizations=civs.map(([name,start,end,region,government,lat,lon,summary,image])=>({id:slug(name),name,start,end,region,government,lat,lon,summary,image,type:'civilization',source:'https://www.britannica.com/search?query='+encodeURIComponent(name)}));
+const people=[
+['Hammurabi',-1810,-1750,'Middle East','Ruler','Babylonian king remembered for his law collection.'],
+['Confucius',-551,-479,'East Asia','Philosopher','Chinese thinker whose ethical teachings influenced East Asian society.'],
+['Gautama Buddha',-563,-483,'South Asia','Religious teacher','Founder of the Buddhist tradition; lifespan is approximate and disputed.'],
+['Alexander the Great',-356,-323,'Europe','Ruler','Macedonian ruler who established an empire extending into South Asia.'],
+['Ashoka',-304,-232,'South Asia','Ruler','Mauryan emperor remembered for inscriptions and patronage of Buddhism; birth date approximate.'],
+['Qin Shi Huang',-259,-210,'East Asia','Ruler','First emperor of a unified Qin China.'],
+['Cleopatra VII',-69,-30,'Africa','Ruler','Last active ruler of Ptolemaic Egypt.'],
+['Augustus',-63,14,'Europe','Ruler','First Roman emperor and founder of the principate.'],
+['Ibn Sina',980,1037,'Middle East','Scholar','Physician and philosopher whose works circulated widely.'],
+['Mansa Musa',1280,1337,'Africa','Ruler','Mali ruler renowned for international connections and patronage; dates approximate.'],
+['Zheng He',1371,1433,'East Asia','Explorer','Ming admiral associated with major maritime expeditions; death date approximate.'],
+['Akbar',1542,1605,'South Asia','Ruler','Mughal emperor known for administrative innovation and religious dialogue.'],
+['Galileo Galilei',1564,1642,'Europe','Scientist','Physicist and astronomer central to early modern science.'],
+['Shah Jahan',1592,1666,'South Asia','Ruler','Mughal emperor who commissioned the Taj Mahal.'],
+['Toussaint Louverture',1743,1803,'Americas','Revolutionary','Leader of the Haitian Revolution.'],
+['Rani Lakshmibai',1828,1858,'South Asia','Ruler','Queen of Jhansi who resisted Company rule during the 1857 uprising.'],
+['Marie Curie',1867,1934,'Europe','Scientist','Pioneer of research into radioactivity.'],
+['Mahatma Gandhi',1869,1948,'South Asia','Political leader','Leader in India’s independence movement known for nonviolent resistance.'],
+['B. R. Ambedkar',1891,1956,'South Asia','Political thinker','Jurist and anti-caste reformer who chaired India’s Constitution drafting committee.'],
+['Nelson Mandela',1918,2013,'Africa','Political leader','Anti-apartheid activist and president of democratic South Africa.']
+];
+export const personalities=people.map(([name,start,end,region,role,summary])=>({id:slug(name),name,start,end,region,role,summary,type:'personality',source:'https://www.britannica.com/search?query='+encodeURIComponent(name)}));
+export const all=[...events,...civilizations,...personalities];
+export const quiz=[
+['Which civilization developed mature planned Harappan cities?',['Indus Valley','Roman','Mali','Inca'],0,'Harappa and Mohenjo-daro were major Indus cities.'],
+['In which year did Constantinople fall to the Ottomans?',['1206','1453','1492','1526'],1,'The Ottoman conquest took place in 1453.'],
+['Who commissioned the Taj Mahal?',['Akbar','Ashoka','Shah Jahan','Babur'],2,'Shah Jahan commissioned the mausoleum in memory of Mumtaz Mahal.'],
+['Which event occurred earliest?',['French Revolution','Meiji Restoration','Magna Carta','Suez Canal opening'],2,'Magna Carta was issued in 1215.'],
+['Which dynasty unified China in 221 BCE?',['Han','Qin','Tang','Ming'],1,'Qin Shi Huang unified the rival states.'],
+['Which year marks Indian independence?',['1857','1919','1947','1950'],2,'India became independent in 1947.'],
+['Where did the Abbasid capital Baghdad develop?',['Middle East','East Asia','Europe','Americas'],0,'Baghdad was founded on the Tigris in 762.'],
+['Who is associated with improvements to papermaking in Han China?',['Cai Lun','Confucius','Zheng He','Qin Shi Huang'],0,'Traditional accounts credit Cai Lun with papermaking innovations.'],
+['Which country became independent in 1804 after a revolution against enslavement?',['Ghana','Haiti','India','Japan'],1,'Haiti declared independence in 1804.'],
+['What did the 1955 Bandung Conference emphasize?',['Colonial expansion','Asian-African cooperation','Roman law','Monetary union'],1,'The conference promoted sovereignty and cooperation among Asian and African states.']
+].map(([question,options,answer,explanation],i)=>({id:i+1,question,options,answer,explanation}));
+export const imageCredits={
+ egypt:{file:'Pyramids.jpg',author:'Rhikal',license:'CC BY-SA 3.0',page:'https://commons.wikimedia.org/wiki/File:Pyramids.jpg'},
+ rome:{file:'Colosseum.rome.arp.jpg',author:'Adrian Pingstone',license:'Public domain',page:'https://commons.wikimedia.org/wiki/File:Colosseum.rome.arp.jpg'}
+};
+

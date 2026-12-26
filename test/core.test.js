@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp,search } from '../src/server.js';
+import { all,events,civilizations,personalities,eras,quiz } from '../public/data.js';
+test('catalog integrity and coverage',()=>{assert.equal(new Set(all.map(x=>x.id)).size,all.length);assert.ok(events.length>=60);assert.ok(civilizations.length>=20);assert.ok(personalities.length>=20);assert.equal(eras.length,10);assert.ok(events.every(e=>Math.abs(e.lat)<=90&&Math.abs(e.lon)<=180));assert.ok(civilizations.every(x=>x.start<x.end));});
+test('search supports title, region, year and type',()=>{assert.ok(search('Ashoka').length);assert.ok(search('1947').some(x=>x.id==='indian-independence-and-partition'));assert.ok(search('India','event','South Asia').every(x=>x.region==='South Asia'&&x.type==='event'));});
+test('API, authentication, bookmarks, collections, quiz and deep links',async t=>{
+ const app=createApp();await new Promise((resolve,reject)=>{app.once('error',reject);app.listen(0,'127.0.0.1',resolve)});t.after(()=>new Promise(r=>app.close(r)));
+ const base='http://127.0.0.1:'+app.address().port;let cookie;
+ async function req(path,method='GET',body){const r=await fetch(base+path,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(cookie?{Cookie:cookie}:{})},body:body?JSON.stringify(body):undefined});const c=r.headers.get('set-cookie');if(c)cookie=c.split(';')[0];return {status:r.status,data:await r.json()}}
+ assert.equal((await req('/api/health')).data.database,true);
+ assert.ok((await req('/api/events?from=1900&to=2000&region=South+Asia')).data.every(x=>x.year>=1900&&x.year<=2000&&x.region==='South Asia'));
+ assert.equal((await req('/api/dashboard')).status,401);
+ assert.equal((await req('/api/auth/register','POST',{name:'Tester',email:'test@example.invalid',password:'test-password-123'})).status,201);
+ assert.equal((await req('/api/auth/me')).data.user.name,'Tester');
+ assert.equal((await req('/api/bookmarks','POST',{id:events[0].id})).data.saved,true);
+ assert.deepEqual((await req('/api/dashboard')).data.bookmarks,[events[0].id]);
+ let c=(await req('/api/collections','POST',{name:'World history'})).data;
+ await req('/api/collections/'+c.id,'PATCH',{name:'Ancient history',entityId:events[0].id});
+ assert.equal((await req('/api/dashboard')).data.collections[0].name,'Ancient history');
+ assert.deepEqual((await req('/api/dashboard')).data.collections[0].items,[events[0].id]);
+ assert.equal((await req('/api/quiz','POST',{answers:quiz.map(q=>q.answer)})).data.score,quiz.length);
+ assert.equal((await req('/api/dashboard')).data.attempts.length,1);
+ assert.equal((await req('/api/collections/'+c.id,'DELETE')).status,200);
+ assert.equal((await req('/api/auth/logout','POST')).status,200);
+ assert.equal((await req('/api/dashboard')).status,401);
+ assert.equal((await req('/api/auth/login','POST',{email:'test@example.invalid',password:'bad-password'})).status,401);
+ assert.equal((await req('/api/auth/login','POST',{email:'test@example.invalid',password:'test-password-123'})).status,200);
+ assert.equal((await fetch(base+'/atlas')).status,200);
+ assert.match(await (await fetch(base+'/atlas')).text(),/Chronos/);
+});
