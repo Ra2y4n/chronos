@@ -103,3 +103,12 @@ html{scroll-padding-top:90px}main:focus{outline:none}
 .detail .panel p{max-width:62ch}
 .panel dl{row-gap:16px;line-height:1.5}
 @media(min-width:1000px){.detail aside{position:sticky;top:98px}}
+
+dialog{padding:clamp(14px,3vw,28px);border-radius:14px;border-color:#5b5849;box-shadow:0 25px 90px #0009}
+dialog::backdrop{background:#050605cf;backdrop-filter:blur(6px)}
+dialog input{min-height:50px;font-size:16px;background:#10110f}
+dialog .list{max-height:50vh;overflow:auto;scrollbar-color:#75735e #191b18}
+.list a{grid-template-columns:145px minmax(0,1fr) auto}
+.list a:focus-visible{outline-offset:-3px}.list p{font-size:14px;margin-top:4px}
+dialog>.button{margin-top:14px}
+@media(max-width:550px){.list a{grid-template-columns:1fr;gap:5px}.list h3{font-size:19px}}
