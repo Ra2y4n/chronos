@@ -19,7 +19,22 @@ export function mountMap(canvas,records,{onSelect=()=>{},mini=false}={}){
  ctx.fillStyle='#131b1d';ctx.fillRect(0,0,w,h);ctx.lineWidth=.6;ctx.strokeStyle='#32403e';for(let lon=-180;lon<=180;lon+=30){let [x]=project(lon,0);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let lat=-60;lat<=80;lat+=20){let [,y]=project(0,lat);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
  ctx.fillStyle='#4d5141';ctx.strokeStyle='#737966';ctx.lineWidth=1.25;for(const polygon of land){ctx.beginPath();polygon.forEach(([a,b],i)=>{const [x,y]=project(a,b);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();ctx.stroke()}
  ctx.font='10px sans-serif';ctx.fillStyle='#a2aa96';ctx.textAlign='center';for(const [name,lon,lat] of [['NORTH AMERICA',-105,46],['SOUTH AMERICA',-60,-18],['EUROPE',15,56],['AFRICA',18,6],['ASIA',88,49],['AUSTRALIA',134,-24],['ATLANTIC',-38,28],['PACIFIC',-140,-8],['INDIAN OCEAN',75,-26]]){const [x,y]=project(lon,lat);ctx.fillText(name,x,y)}
- points=records.map(r=>{let [x,y]=project(r.lon,r.lat);ctx.beginPath();ctx.arc(x,y,mini?3:5,0,Math.PI*2);ctx.fillStyle=r.type==='civilization'?'#b5bca4':'#d4b47b';ctx.fill();ctx.strokeStyle='#141411';ctx.stroke();return {x,y,r};});
+ points=[];
+ for(const record of records){
+  const [x,y]=project(record.lon,record.lat);
+  if(x<-18||y<-18||x>w+18||y>h+18)continue;
+  const group=!mini&&points.find(p=>Math.hypot(x-p.x,y-p.y)<28);
+  if(group)group.items.push(record);
+  else points.push({x,y,r:record,items:[record]});
+ }
+ for(const {x,y,r,items} of points){
+  const radius=mini?2.8:items.length>1?13:6;
+  const color=r.type==='civilization'?'#c5dcaa':'#f1c57c';
+  ctx.beginPath();ctx.arc(x,y,radius+4,0,Math.PI*2);ctx.fillStyle=color+'30';ctx.fill();
+  ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+  ctx.strokeStyle='#191c15';ctx.lineWidth=1.4;ctx.stroke();
+  if(items.length>1){ctx.fillStyle='#181914';ctx.font='bold 12px system-ui';ctx.fillText(String(items.length),x,y+4)}
+ }
  }
  const resize=new ResizeObserver(draw);resize.observe(canvas);draw();
  const zoom=(factor,x=last.w/2,y=last.h/2)=>{
@@ -34,6 +49,6 @@ export function mountMap(canvas,records,{onSelect=()=>{},mini=false}={}){
   const bounds=canvas.getBoundingClientRect();
   zoom(e.deltaY<0?1.18:1/1.18,e.clientX-bounds.left,e.clientY-bounds.top);
  },{passive:false});
- if(!mini){canvas.addEventListener('pointercancel',()=>{drag=null});canvas.addEventListener('lostpointercapture',()=>{drag=null});canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;drag={x:e.clientX,y:e.clientY,dx,dy,moved:false};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag){let a=e.clientX-drag.x,b=e.clientY-drag.y;if(Math.hypot(a,b)>4)drag.moved=true;dx=drag.dx+a;dy=drag.dy+b;draw()}});canvas.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const near=points.map(p=>({...p,d:Math.hypot(x-p.x,y-p.y)})).sort((a,b)=>a.d-b.d)[0];if(near?.d<16)onSelect(near.r)}drag=null;});canvas.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(.8);else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();dx+=e.key==='ArrowLeft'?40:e.key==='ArrowRight'?-40:0;dy+=e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0;draw()}});}
+ if(!mini){canvas.addEventListener('pointercancel',()=>{drag=null});canvas.addEventListener('lostpointercapture',()=>{drag=null});canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;drag={x:e.clientX,y:e.clientY,dx,dy,moved:false};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag){let a=e.clientX-drag.x,b=e.clientY-drag.y;if(Math.hypot(a,b)>4)drag.moved=true;dx=drag.dx+a;dy=drag.dy+b;draw()}});canvas.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const near=points.map(p=>({...p,d:Math.hypot(x-p.x,y-p.y)})).sort((a,b)=>a.d-b.d)[0];if(near?.d<16)onSelect(near.r,near.items)}drag=null;});canvas.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(.8);else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();dx+=e.key==='ArrowLeft'?40:e.key==='ArrowRight'?-40:0;dy+=e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0;draw()}});}
  return {zoom,reset:()=>{scale=1;dx=0;dy=0;draw()},update:r=>{records=r;draw()},destroy:()=>resize.disconnect()};
 }
