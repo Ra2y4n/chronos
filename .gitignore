@@ -4,3 +4,9 @@ data/
 dist/
 *.log
 test-results/
+
+/Chronos_Source_*.zip
+/chronos-*.png
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
