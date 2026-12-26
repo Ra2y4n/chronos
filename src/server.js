@@ -36,7 +36,13 @@ export function createApp({database=':memory:'}={}){
     if(method!=='GET' && req.headers.origin && new URL(req.headers.origin).host!==req.headers.host)return fail(403,'Cross-origin request rejected');
     if(path==='/api/health')return send(200,{status:'ok',database:db.prepare('SELECT 1 AS ok').get().ok===1});
     if(path==='/api/catalog')return send(200,{events,civilizations,personalities,eras,categories,regions,imageCredits});
-    if(path==='/api/search')return send(200,search(url.searchParams.get('q')||'',url.searchParams.get('type')||'',url.searchParams.get('region')||''));
+    if(path==='/api/search'){
+ const offset=Number(url.searchParams.get('offset')??0),limit=Number(url.searchParams.get('limit')??all.length);
+ if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(limit)||limit<1||limit>500)return fail(400,'Invalid search page');
+ const matches=search(url.searchParams.get('q')||'',url.searchParams.get('type')||'',url.searchParams.get('region')||'');
+ res.setHeader('X-Total-Count',String(matches.length));
+ return send(200,matches.slice(offset,offset+limit));
+ }
     if(path==='/api/events'){const from=Number(url.searchParams.get('from')||-3500),to=Number(url.searchParams.get('to')||2025);if(![from,to].every(n=>Number.isSafeInteger(n)&&n!==0)||from>to)return fail(400,'Provide an ordered range of whole years without year zero');
  return send(200,events.filter(e=>e.year>=from&&e.year<=to&&(!url.searchParams.get('category')||e.category===url.searchParams.get('category'))&&(!url.searchParams.get('region')||e.region===url.searchParams.get('region'))));}
     if(path==='/api/civilizations')return send(200,civilizations);
