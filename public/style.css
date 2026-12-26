@@ -119,3 +119,12 @@ dialog>.button{margin-top:14px}
 .quiz-question label:has(:checked){border-color:var(--gold);background:#302b20}
 .quiz-question input{width:18px;height:18px;flex-shrink:0;margin:0}
 .quiz-question label:hover{border-color:#938971}
+
+@media print{
+ :root{color-scheme:light;--paper:#111;--muted:#333;--gold:#49351e;--line:#bbb}
+ body,main,.card,.panel,.quote,.list a,.detail .quote{background:white!important;color:black!important;box-shadow:none}
+ header,footer,button,.button,.controls,.timeline-scroll,.arrow,.map-tools,#toast{display:none!important}
+ .shell{padding:0}.detail,.grid{display:block}.detail aside{position:static}
+ .card,.list a,.panel{break-inside:avoid;margin-bottom:12px}
+ .section{padding:16px 0}.pagehead h1{font-size:32pt}
+}
