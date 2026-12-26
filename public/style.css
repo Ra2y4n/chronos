@@ -82,3 +82,10 @@ html{scroll-padding-top:90px}main:focus{outline:none}
 .side-panel a:hover,.side-panel a:focus-visible{background:#292b23;color:var(--gold)}
 @media(min-width:771px){.atlas-layout canvas,.atlas-layout .side-panel{height:clamp(440px,60vh,760px);max-height:none}}
 #atlas-map:fullscreen canvas{height:100vh}
+
+.map-tools{padding:5px;background:#101513d9;border:1px solid #ffffff30;border-radius:10px;gap:3px;box-shadow:0 4px 15px #0005}
+.map-tools button{min-width:44px;min-height:44px;font-size:20px;background:transparent;border-color:transparent}
+.map-tools #reset{font-size:12px}.map-tools button:hover{background:#34392e}
+.mini-map{display:block;border-radius:12px}
+.mini-map canvas{touch-action:pan-y;cursor:pointer}
+@media(max-width:770px){.atlas-layout .side-panel{max-height:315px;border-left:0;border-top:1px solid var(--line)}}
