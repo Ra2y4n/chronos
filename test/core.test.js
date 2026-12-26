@@ -55,3 +55,12 @@ test('catalog geography is valid',async()=>{
   if(item.type==='event')assert.ok(categories.includes(item.category),item.id);
  }
 });
+
+test('quiz records have unambiguous answers',()=>{
+ assert.equal(new Set(quiz.map(q=>q.id)).size,quiz.length);
+ for(const q of quiz){
+  assert.equal(new Set(q.options).size,4);
+  assert.ok(Number.isInteger(q.answer)&&q.options[q.answer]);
+  assert.ok(q.explanation.trim().length>10);
+ }
+});
