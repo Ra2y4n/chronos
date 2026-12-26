@@ -94,3 +94,12 @@ test('SPA routes revalidate using content hashes',async t=>{
  assert.equal((await fetch(base+'/atlas',{headers:{'If-None-Match':tag}})).status,304);
  assert.equal((await fetch(base+'/missing.js')).status,404);
 });
+
+test('JSON endpoints require object bodies',async t=>{
+ const base=await endpoint(t);
+ for(const body of ['null','[]','true','{']){
+ const response=await fetch(base+'/api/quiz',{method:'POST',headers:{'Content-Type':'application/json'},body});
+ assert.equal(response.status,400);
+ assert.ok((await response.json()).error);
+ }
+});
