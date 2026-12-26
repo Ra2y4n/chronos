@@ -85,3 +85,12 @@ test('search page boundaries',async t=>{
  assert.deepEqual((await page.json()).map(x=>x.id),search().slice(2,5).map(x=>x.id));
  assert.equal((await fetch(base+'/api/search?limit=-1')).status,400);
 });
+
+test('SPA routes revalidate using content hashes',async t=>{
+ const base=await endpoint(t);
+ const home=await fetch(base+'/timeline');
+ const tag=home.headers.get('etag');
+ assert.ok(tag);
+ assert.equal((await fetch(base+'/atlas',{headers:{'If-None-Match':tag}})).status,304);
+ assert.equal((await fetch(base+'/missing.js')).status,404);
+});
