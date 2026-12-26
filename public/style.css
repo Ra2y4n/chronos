@@ -70,3 +70,15 @@ html{scroll-padding-top:90px}main:focus{outline:none}
 .controls input[type=search]{width:100%}
 @media(max-width:650px){.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:12px}.controls input[type=search],.controls>.button{grid-column:1/-1}.controls label,.controls :is(select,input[type=number],input[type=range]){width:100%;min-width:0}.controls select{font-size:14px;padding-inline:6px}}
 @media(max-width:360px){.controls{grid-template-columns:1fr}}
+
+.shell:has(.atlas-layout){max-width:1740px;padding-inline:clamp(14px,3.3vw,60px)}
+.shell:has(.atlas-layout) .pagehead{padding:28px 0 10px;border:none}
+.shell:has(.atlas-layout) h1{font-size:clamp(38px,4vw,62px)}
+.shell:has(.atlas-layout) .controls{margin:12px 0 18px}
+.atlas-layout{gap:0;border:1px solid #4c5044;border-radius:12px;overflow:hidden}
+.atlas-layout .map-wrap,.atlas-layout .side-panel{border:0;border-radius:0}
+.atlas-layout .side-panel{border-left:1px solid var(--line);scrollbar-color:#75735e #191b18;gap:4px}
+.side-panel a{padding:14px 8px;font-size:15px;line-height:1.4}
+.side-panel a:hover,.side-panel a:focus-visible{background:#292b23;color:var(--gold)}
+@media(min-width:771px){.atlas-layout canvas,.atlas-layout .side-panel{height:clamp(440px,60vh,760px);max-height:none}}
+#atlas-map:fullscreen canvas{height:100vh}
