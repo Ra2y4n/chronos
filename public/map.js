@@ -12,7 +12,10 @@ const land=[
 ];
 export function mountMap(canvas,records,{onSelect=()=>{},mini=false}={}){
  const ctx=canvas.getContext('2d');let scale=1,dx=0,dy=0,drag=null,points=[],last={w:1,h:1};
- function draw(){const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=devicePixelRatio||1;canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const w=rect.width,h=rect.height;last={w,h};
+ function draw(){const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(2,devicePixelRatio||1);
+ const width=Math.round(rect.width*dpr),height=Math.round(rect.height*dpr);
+ if(width!==canvas.width||height!==canvas.height){canvas.width=width;canvas.height=height}
+ ctx.setTransform(dpr,0,0,dpr,0,0);const w=rect.width,h=rect.height;last={w,h};
  const clampOffset=(value,size)=>Math.sign(value)*Math.min(Math.abs(value),size*(scale-1)/2);
  dx=clampOffset(dx,w);dy=clampOffset(dy,h);
  const project=(lon,lat)=>[(lon+180)/360*w*scale+dx+(w-w*scale)/2,(83-lat)/145*h*scale+dy+(h-h*scale)/2];
