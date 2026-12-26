@@ -45,3 +45,13 @@ test('private endpoints require a session and quiz answers are validated',async 
  const response=await fetch(base+'quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:[]})});
  assert.equal(response.status,400);
 });
+
+test('catalog geography is valid',async()=>{
+ const {regions,categories}=await import('../public/data.js');
+ for(const item of [...events,...civilizations]){
+  assert.ok(regions.includes(item.region),item.id);
+  assert.ok(Number.isFinite(item.lat)&&Math.abs(item.lat)<=90,item.id);
+  assert.ok(Number.isFinite(item.lon)&&Math.abs(item.lon)<=180,item.id);
+  if(item.type==='event')assert.ok(categories.includes(item.category),item.id);
+ }
+});
