@@ -49,6 +49,13 @@ export function mountMap(canvas,records,{onSelect=()=>{},mini=false}={}){
   const bounds=canvas.getBoundingClientRect();
   zoom(e.deltaY<0?1.18:1/1.18,e.clientX-bounds.left,e.clientY-bounds.top);
  },{passive:false});
- if(!mini){canvas.addEventListener('pointercancel',()=>{drag=null});canvas.addEventListener('lostpointercapture',()=>{drag=null});canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;drag={x:e.clientX,y:e.clientY,dx,dy,moved:false};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag){let a=e.clientX-drag.x,b=e.clientY-drag.y;if(Math.hypot(a,b)>4)drag.moved=true;dx=drag.dx+a;dy=drag.dy+b;draw()}});canvas.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const near=points.map(p=>({...p,d:Math.hypot(x-p.x,y-p.y)})).sort((a,b)=>a.d-b.d)[0];if(near?.d<16)onSelect(near.r,near.items)}drag=null;});canvas.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(.8);else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();dx+=e.key==='ArrowLeft'?40:e.key==='ArrowRight'?-40:0;dy+=e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0;draw()}});}
+ if(!mini){canvas.addEventListener('pointercancel',()=>{drag=null});canvas.addEventListener('lostpointercapture',()=>{drag=null});canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;drag={x:e.clientX,y:e.clientY,dx,dy,moved:false};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{
+ if(!drag){
+  const bounds=canvas.getBoundingClientRect();
+  const hit=points.find(p=>Math.hypot(e.clientX-bounds.left-p.x,e.clientY-bounds.top-p.y)<16);
+  canvas.title=hit?(hit.items.length>1?hit.items.length+' nearby entries':hit.r.name):'Shift + scroll to zoom';
+  canvas.style.cursor=hit?'pointer':'grab';
+ }
+ if(drag){let a=e.clientX-drag.x,b=e.clientY-drag.y;if(Math.hypot(a,b)>4)drag.moved=true;dx=drag.dx+a;dy=drag.dy+b;draw()}});canvas.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const near=points.map(p=>({...p,d:Math.hypot(x-p.x,y-p.y)})).sort((a,b)=>a.d-b.d)[0];if(near?.d<16)onSelect(near.r,near.items)}drag=null;});canvas.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(.8);else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();dx+=e.key==='ArrowLeft'?40:e.key==='ArrowRight'?-40:0;dy+=e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0;draw()}});}
  return {zoom,reset:()=>{scale=1;dx=0;dy=0;draw()},update:r=>{records=r;draw()},destroy:()=>resize.disconnect()};
 }
