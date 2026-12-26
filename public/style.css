@@ -26,3 +26,10 @@
 .pagehead p,.card p{line-height:1.65;text-wrap:pretty}
 .eyebrow,.tag{font-size:11px;letter-spacing:.13em}
 time,.mono{font-variant-numeric:tabular-nums;font-size:13px}
+
+.navlinks a{position:relative;font-size:clamp(12px,1vw,15px);font-weight:500}
+.navlinks a.active{color:var(--gold)}
+.navlinks a.active:after{content:'';position:absolute;bottom:-9px;left:0;right:0;height:2px;background:var(--gold)}
+.navlinks a:hover,footer a:hover{color:var(--gold)}
+@media(max-width:950px) and (min-width:771px){.nav{padding-inline:2vw}.navlinks{gap:10px}.brand{font-size:19px;letter-spacing:2px}.nav-actions .button{padding:10px}}
+@media(max-width:770px){.navlinks a.active:after{bottom:2px}.navlinks.open{box-shadow:0 24px 36px #0006}}
